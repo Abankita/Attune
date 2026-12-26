@@ -14,6 +14,9 @@ Attune is designed for self-awareness, not emotion detection. A change in pulse 
 - Review the session and write your own reflection afterward. Attune does not assign communication scores or generate psychological conclusions.
 
 Pulse and breathing rates are estimates delivered at intervals. They are not continuous physiological waveforms. Attune displays unavailable readings instead of filling gaps with generated data.
+<img width="1920" height="1080" alt="Screenshot (538)" src="https://github.com/user-attachments/assets/55310824-6e30-46b7-b431-ed657f28acec" />
+<img width="1920" height="1080" alt="Screenshot (537)" src="https://github.com/user-attachments/assets/49462dd7-bfbe-4f5c-a75b-c1070af7a1d3" />
+
 
 ## How SmartSpectra is integrated
 
