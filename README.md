@@ -104,9 +104,9 @@ To avoid repeated prompts:
 - A new check-in can occur after the signal returns within its baseline range and subsequently changes again.
 - Signal confidence and stability are considered when evaluating measurements.
 
-<img width="1883" height="937" alt="Screenshot (545)" src="https://github.com/user-attachments/assets/b11e762d-8f74-4e20-8897-0b7e4bbb644c" />
-
 <img width="1890" height="970" alt="Screenshot (544)" src="https://github.com/user-attachments/assets/2ed6c4f2-200e-4c8a-aa52-979754d39970" />
+
+<img width="1883" height="937" alt="Screenshot (545)" src="https://github.com/user-attachments/assets/b11e762d-8f74-4e20-8897-0b7e4bbb644c" />
 
 ---
 
