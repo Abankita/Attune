@@ -264,6 +264,6 @@ SmartSpectra authentication and physiological measurement use Presage's services
 
 - [Presage SmartSpectra Node.js Documentation](https://presagetech.com/docs/smartspectra-sdk/nodejs)
 - [SmartSpectra Metrics Guide](https://presagetech.com/docs/smartspectra-sdk/nodejs/metrics)
-- [Attune Project Write-up](./devto.md)
+- [Attune Project DEV article](https://dev.to/abankita/attune-show-up-the-way-you-intend-in-every-conversation-11cl)
 
 ---
