@@ -44,7 +44,7 @@ Attune includes a simulated video-call interface with participant names, avatars
 
 The interface demonstrates how Attune could accompany a video meeting without displaying the user's camera feed.
 
-The current prototype does not connect to Zoom, Google Meet, Microsoft Teams, or other conferencing platforms.
+<img width="1913" height="988" alt="Screenshot (539)" src="https://github.com/user-attachments/assets/350334c3-d96f-47f4-89f2-da4597e63880" />
 
 ---
 
@@ -104,9 +104,7 @@ To avoid repeated prompts:
 - A new check-in can occur after the signal returns within its baseline range and subsequently changes again.
 - Signal confidence and stability are considered when evaluating measurements.
 
-The application displays unavailable readings instead of generating replacement values.
-
-**Important:** Pulse and breathing rates are estimates delivered at intervals. They are not continuous physiological waveforms. Changes in these measurements do not independently establish a person's emotional state.
+<img width="1891" height="1000" alt="Screenshot (543)" src="https://github.com/user-attachments/assets/65fda866-2ee8-4d3e-aae5-870887df204b" />
 
 ---
 
