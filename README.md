@@ -1,73 +1,269 @@
 # Attune
 
-Attune is a desktop companion for becoming more aware of your body’s responses during conversations and reflecting on how you communicate. It is powered by the **Presage SmartSpectra SDK**, which measures pulse rate and breathing rate from a camera.
+### A real-time self-awareness companion for meaningful conversations.
 
-Attune is designed for self-awareness, not emotion detection. A change in pulse or breathing does not tell Attune whether someone is anxious, confident, honest, or comfortable. The app shows the measurements and lets the person decide what they mean to them.
+Attune is a desktop application designed to help people become more aware of their physiological responses during important conversations, such as job interviews, presentations, client meetings, and difficult discussions.
 
-## What you can do
+During these conversations, people often concentrate on listening, choosing their words, and responding appropriately. In doing so, they may overlook changes in their own physical responses, such as an increase in pulse rate or a change in breathing.
 
-- Set a communication intention before a conversation, such as speaking clearly, listening attentively, or expressing a boundary.
-- Start a simulated call companion with participant names, call controls, and a live view of available physiological measurements. The call is a prototype simulation and does not connect to Zoom, Meet, Teams, or another conferencing service.
-- Calibrate a personal baseline. Attune collects stable pulse and breathing readings independently for up to 90 seconds. It can save a partial baseline when only one signal is available.
-- Receive a check-in during an active session when a reliable pulse or breathing reading crosses its baseline threshold across readings spanning at least five seconds. The prompt disappears after ten seconds. It can appear again if the signal returns within baseline and later changes again.
-- Choose to continue, take a moment, reflect, express a boundary, or leave the conversation.
-- Review the session and write your own reflection afterward. Attune does not assign communication scores or generate psychological conclusions.
+Attune addresses this gap by making these physiological changes visible during a conversation. Powered by the **Presage SmartSpectra SDK**, it measures pulse and breathing rate through a camera, establishes personal baselines, and provides gentle check-ins when sustained changes occur.
 
-Pulse and breathing rates are estimates delivered at intervals. They are not continuous physiological waveforms. Attune displays unavailable readings instead of filling gaps with generated data.
-<img width="1920" height="1080" alt="Screenshot (538)" src="https://github.com/user-attachments/assets/55310824-6e30-46b7-b431-ed657f28acec" />
-<img width="1920" height="1080" alt="Screenshot (537)" src="https://github.com/user-attachments/assets/49462dd7-bfbe-4f5c-a75b-c1070af7a1d3" />
+Rather than interpreting these changes as emotions or judging communication performance, Attune gives users information about their own physiological responses so they can decide what those changes mean to them.
 
+The goal is to help people stay aware of themselves while remaining focused on the conversation.
 
-## How SmartSpectra is integrated
+---
 
-The Electron main process creates a Presage SmartSpectra SDK session and requests pulse rate and breathing rate. It selects the default camera at 640×480 and 30 FPS, subscribes to SDK measurement, validation, processing, and error events, and decodes the actual SDK measurement payloads. The app keeps the latest timestamped pulse and breathing readings separately because each signal can update at a different interval.
+## Table of Contents
 
-The React interface receives derived measurements through the Electron preload bridge. It shows readings, confidence, signal quality, baseline comparisons, and a step-style trend graph. Baseline and change detection require stable SDK measurements. SDK telemetry is disabled.
+- [Key Features](#key-features)
+- [How Attune Works](#how-attune-works)
+- [Human Signal Processing](#human-signal-processing)
+- [Application Architecture](#application-architecture)
+- [Technology Stack](#technology-stack)
+- [Getting Started](#getting-started)
+- [Privacy and Data Handling](#privacy-and-data-handling)
+- [Limitations and Scope](#limitations-and-scope)
+- [Documentation](#documentation)
 
-## Tech stack
+---
 
-- Electron for the desktop app and local SDK integration
-- React and TypeScript for the interface
-- Vite for development and builds
-- Presage SmartSpectra Node.js SDK for camera-based pulse and breathing measurements
-- Recharts for the live measurement trend
-- Local JSON persistence in Electron’s user-data folder
+## Key Features
 
-## Setup
+- **Communication Intentions:** Set a personal intention before a conversation, such as speaking clearly, listening attentively, or expressing a boundary.
+- **Live Physiological Monitoring:** View pulse and breathing measurements obtained through Presage SmartSpectra.
+- **Personal Baselines:** Establish individual reference values for pulse and breathing instead of relying on universal thresholds.
+- **Contextual Check-ins:** Receive a neutral prompt when a reliable physiological measurement shows a sustained change from the personal baseline.
+- **User-Controlled Responses:** Choose to continue, take a moment, reflect, express a boundary, or leave the conversation.
+- **Post-Session Reflection:** Review session information and record personal reflections.
+- **Local Data Storage:** Keep session information, baselines, and reflections on the user's device.
 
-### Requirements
+### Conversation Companion Interface
 
-Node.js 20 or newer, npm, a camera, and a Presage API key. SmartSpectra authentication requires network access.
+Attune includes a simulated video-call interface with participant names, avatars, call controls, and a dedicated physiological signal panel.
 
-### Install and build
+The interface demonstrates how Attune could accompany a video meeting without displaying the user's camera feed.
 
-```sh
+The current prototype does not connect to Zoom, Google Meet, Microsoft Teams, or other conferencing platforms.
+
+---
+
+## How Attune Works
+
+Attune follows a six-step workflow:
+
+1. **Set an intention:** Choose what you want to focus on during the upcoming conversation.
+2. **Start a session:** Open the Attune conversation companion and provide camera consent.
+3. **Calibrate:** Collect stable physiological readings to establish personal baselines.
+4. **Monitor:** View available pulse and breathing measurements during the session.
+5. **Check in:** Receive a neutral prompt when a reliable signal shows a sustained change from its baseline.
+6. **Reflect:** Review the session and record your own observations afterward.
+
+Attune does not decide what a physiological change means. The user remains responsible for interpreting their own experience and choosing how to respond.
+
+---
+
+## Human Signal Processing
+
+Attune currently uses two physiological signals provided by the Presage SmartSpectra SDK.
+
+| Signal | Purpose |
+|---|---|
+| Pulse rate | Helps users notice changes in their heart rate. |
+| Breathing rate | Helps users notice changes in their breathing pattern. |
+
+### 1. SmartSpectra SDK Integration
+
+The Electron main process initializes a Presage SmartSpectra SDK session and requests pulse rate and breathing rate.
+
+The application:
+
+- Selects the default camera at 640 × 480 resolution and 30 FPS.
+- Subscribes to SDK measurement, validation, processing, and error events.
+- Decodes actual SDK measurement payloads.
+- Maintains separate timestamped readings for pulse and breathing because the signals update at different intervals.
+- Passes derived measurements to the React interface through the Electron preload bridge.
+
+### 2. Personal Baseline Calibration
+
+Attune establishes a separate baseline for each physiological signal using stable SDK measurements collected during a calibration window of up to 90 seconds.
+
+The calibration process supports partial baselines when only one signal is available.
+
+This approach allows the application to compare incoming measurements against an individual's own reference values rather than applying the same threshold to every user.
+
+### 3. Sustained Change Detection
+
+During an active session, incoming measurements are compared against their respective baselines.
+
+A check-in is triggered when a reliable pulse or breathing measurement crosses its baseline threshold across readings spanning at least five seconds.
+
+To avoid repeated prompts:
+
+- The check-in disappears after ten seconds.
+- A new check-in can occur after the signal returns within its baseline range and subsequently changes again.
+- Signal confidence and stability are considered when evaluating measurements.
+
+The application displays unavailable readings instead of generating replacement values.
+
+**Important:** Pulse and breathing rates are estimates delivered at intervals. They are not continuous physiological waveforms. Changes in these measurements do not independently establish a person's emotional state.
+
+---
+
+## Application Architecture
+
+Attune uses Electron for desktop functionality and local SDK integration, while React handles the user interface.
+
+```text
+                    Camera
+                       |
+                       v
+             Presage SmartSpectra SDK
+                       |
+                       v
+              Electron Main Process
+                       |
+                SDK Event Handling
+                       |
+                       v
+              Signal Processing Layer
+                       |
+               +-------+-------+
+               |               |
+               v               v
+          Pulse Readings   Breathing Readings
+               |               |
+               v               v
+          Personal          Personal
+          Baseline          Baseline
+               |               |
+               +-------+-------+
+                       |
+                       v
+                Change Detection
+                       |
+                       v
+                Electron Preload
+                       |
+                       v
+                 React Interface
+                       |
+               +-------+-------+
+               |               |
+               v               v
+          Live Signals      Check-ins
+               |               |
+               +-------+-------+
+                       |
+                       v
+               Session Reflection
+                       |
+                       v
+                Local Persistence
+```
+
+Session information, baseline values, and reflections are persisted locally in the Electron application's user-data directory.
+
+---
+
+## Technology Stack
+
+| Technology | Usage |
+|---|---|
+| Electron | Desktop application and local SDK integration |
+| React | User interface |
+| TypeScript | Application logic and type safety |
+| Vite | Development server and build tooling |
+| Presage SmartSpectra Node.js SDK | Camera-based physiological measurements |
+| Recharts | Measurement trend visualization |
+| JSON | Local session and baseline persistence |
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+Before running Attune, ensure you have:
+
+- Node.js 20 or newer
+- npm
+- A working camera
+- A Presage SmartSpectra API key
+- An active internet connection for SmartSpectra authentication
+
+### 1. Clone the Repository
+
+```bash
+git clone <YOUR_REPOSITORY_URL>
+cd attune
+```
+
+### 2. Install Dependencies
+
+```bash
 npm install
+```
+
+### 3. Configure the Presage API Key
+
+Add your API key to `PRESAGE_API_KEY` in:
+
+```text
+electron/local-config.cjs
+```
+
+The local configuration file is ignored by Git. Do not commit or share your API key.
+
+You can register for a key through the [Presage website](https://physiology.presagetech.com/).
+
+### 4. Build the Application
+
+```bash
 npm run build
 ```
 
-### Configure the Presage key
+### 5. Launch Attune
 
-Add your key once to `PRESAGE_API_KEY` in `electron/local-config.cjs`. That local file is ignored by Git and should not be committed or shared. Register for a key through [Presage](https://physiology.presagetech.com/).
-
-### Launch
-
-```sh
+```bash
 npm run desktop
 ```
 
-Allow camera access in Windows if prompted, then read and accept the in-app camera consent before starting sensing. For calibration, sit still in good, even lighting with your face and upper chest visible. Avoid talking while the breathing measurement establishes. Calibration ends after the available baseline signals meet their stable measurement windows or after 90 seconds.
+### 6. Camera Calibration
 
-## Privacy and data
+Allow camera access when prompted and accept the in-app camera consent before starting physiological sensing.
 
-The camera is used for SmartSpectra sensing. Attune does not display or save raw camera footage. It stores derived baseline values, session measurements, and reflections locally in `attune.json` inside Electron’s user-data folder.
+For more reliable measurements:
 
-The SmartSpectra SDK is configured with telemetry disabled. Settings provides controls to clear the baseline and delete local session history.
+- Sit relatively still during calibration.
+- Use good, even lighting.
+- Keep your face and upper chest visible.
+- Avoid talking while the breathing measurement establishes.
 
-Attune is a general wellness and reflection tool. It does not provide medical diagnosis, treatment, or medical decision-making.
+Calibration ends when the available baseline signals meet their stable measurement requirements or the 90-second window expires.
 
-## Links
+---
 
-- [Dev.to project write-up](./devto.md)
-- [Presage SmartSpectra Node.js documentation](https://presagetech.com/docs/smartspectra-sdk/nodejs)
-- [SmartSpectra metrics guide](https://presagetech.com/docs/smartspectra-sdk/nodejs/metrics)
+## Privacy and Data Handling
+
+Privacy is an important part of Attune's design.
+
+- **Camera Access:** Explicit user consent is required before physiological sensing begins.
+- **No Video Recording:** Camera footage is used for SmartSpectra sensing and is neither displayed nor saved by Attune.
+- **Local Storage:** Derived baseline values, session measurements, and reflections are stored locally in `attune.json` within Electron's user-data directory.
+- **Data Deletion:** Users can clear their saved baseline and delete local session history through Settings.
+- **SDK Telemetry:** SmartSpectra SDK telemetry is disabled.
+- **API Key Security:** The local configuration containing the Presage API key is excluded from version control.
+- **No External AI Services:** Attune does not send personal session information to external AI services.
+
+SmartSpectra authentication and physiological measurement use Presage's services.
+
+---
+
+## Documentation
+
+- [Presage SmartSpectra Node.js Documentation](https://presagetech.com/docs/smartspectra-sdk/nodejs)
+- [SmartSpectra Metrics Guide](https://presagetech.com/docs/smartspectra-sdk/nodejs/metrics)
+- [Attune Project Write-up](./devto.md)
+
+---
